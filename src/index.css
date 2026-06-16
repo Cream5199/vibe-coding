@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page-bg: #f7f7f5;
+  --color-card: #ffffff;
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-border: #e5e5ea;
+  --color-accent: #5b7c99;
+  --color-accent-soft: #eef2f6;
+  --color-risk: #c45c5c;
+  --color-risk-soft: #fdf3f3;
+  --color-success: #6b9e78;
+  --color-success-soft: #f2f8f4;
+  --color-warning: #b8956a;
+  --color-warning-soft: #faf6f0;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-page-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* 工作台四区卡片统一样式 */
+.panel-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.panel-list-item {
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background-color: #fafafa;
+  padding: 0.75rem;
+}
+
+/* Tab 切换条 */
+.tab-bar {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background-color: #efefec;
+  padding: 0.25rem;
+}
+
+.tab-bar-item {
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+@media (min-width: 640px) {
+  .tab-bar-item {
+    font-size: 0.875rem;
+  }
+}
+
+.tab-bar-item-active {
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tab-bar-item-inactive {
+  color: var(--color-text-secondary);
+}
+
+.tab-bar-item-inactive:hover {
+  color: var(--color-text-primary);
+}
+
+/* 工作台四区 grid 子项必须允许收缩，内部才能滚动 */
+.workbench-grid > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 隐藏滚动条但保留滚动能力，保持移动端简洁感 */
+.scroll-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d1d1d6 transparent;
+}
+
+/* 表单输入统一样式 */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background-color: #fff;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field-input::placeholder {
+  color: #aeaeb2;
+}
+
+.field-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(91, 124, 153, 0.12);
+}
