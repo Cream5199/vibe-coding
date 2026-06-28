@@ -7,12 +7,11 @@ interface AppShellProps {
   showBack?: boolean
   backTo?: string
   action?: ReactNode
-  /** 工作台模式：更紧凑的页头，并占满视口高度 */
   compact?: boolean
   children: ReactNode
 }
 
-/** 应用外壳：统一页头与内容区 */
+/** 应用外壳 */
 export function AppShell({
   title,
   subtitle,
@@ -31,29 +30,25 @@ export function AppShell({
       }`}
     >
       <header
-        className={`shrink-0 border-b border-border/80 bg-page-bg/90 backdrop-blur-md ${
+        className={`shrink-0 border-b border-border/60 bg-page-bg/80 backdrop-blur-xl ${
           compact ? 'z-20' : 'sticky top-0 z-20'
         }`}
       >
         <div
           className={`mx-auto flex max-w-6xl items-center gap-3 px-4 sm:px-6 ${
-            compact ? 'py-2.5' : 'py-4'
+            compact ? 'py-3' : 'py-4'
           }`}
         >
           {showBack && (
-            <button
-              type="button"
-              onClick={() => navigate(backTo)}
-              className="shrink-0 rounded-lg px-2 py-1 text-sm text-accent hover:bg-accent-soft"
-            >
+            <button type="button" onClick={() => navigate(backTo)} className="back-btn">
               ← 返回
             </button>
           )}
           <div className="min-w-0 flex-1">
             {title && (
               <h1
-                className={`truncate font-semibold tracking-tight text-text-primary ${
-                  compact ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
+                className={`text-title truncate tracking-tight ${
+                  compact ? 'text-base sm:text-[1.0625rem]' : 'text-lg sm:text-xl'
                 }`}
               >
                 {title}
@@ -61,7 +56,7 @@ export function AppShell({
             )}
             {subtitle && (
               <p
-                className={`truncate text-text-secondary ${
+                className={`truncate text-muted ${
                   compact ? 'mt-0 text-xs' : 'mt-0.5 text-sm'
                 }`}
               >
@@ -76,7 +71,7 @@ export function AppShell({
         className={`mx-auto flex w-full max-w-6xl flex-1 flex-col ${
           compact
             ? 'min-h-0 overflow-hidden px-4 py-3 sm:px-6'
-            : 'px-4 py-5 sm:px-6 sm:py-6'
+            : 'px-4 py-6 sm:px-6 sm:py-8'
         }`}
       >
         {children}

@@ -1,18 +1,25 @@
-import { useParams } from 'react-router-dom'
-import { mockPackages, mockWorkbenchPackage } from '../data/mockData'
+import { useEffect } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { usePackage } from '../hooks/usePackages'
 import { AppShell } from '../components/layout/AppShell'
 import { Workbench } from '../components/workbench/Workbench'
 
 /** 报销工作台页 */
 export function WorkbenchPage() {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
+  const { pkg, addExpense, updateExpense, deleteExpense } = usePackage(id)
 
-  // 根据 id 查找资料包；新建或未匹配时回退到默认演示包
-  const pkg =
-    mockPackages.find((p) => p.id === id) ??
-    (id === 'new'
-      ? { ...mockWorkbenchPackage, id: 'new', name: '新建资料包（演示）' }
-      : mockWorkbenchPackage)
+  // 资料包被删除后自动回首页
+  useEffect(() => {
+    if (id && !pkg) {
+      navigate('/', { replace: true })
+    }
+  }, [id, pkg, navigate])
+
+  if (!id || !pkg) {
+    return null
+  }
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden">
@@ -23,7 +30,12 @@ export function WorkbenchPage() {
         backTo="/"
         compact
       >
-        <Workbench pkg={pkg} />
+        <Workbench
+          pkg={pkg}
+          onAddExpense={(data) => addExpense(pkg.id, data)}
+          onUpdateExpense={(expenseId, data) => updateExpense(pkg.id, expenseId, data)}
+          onDeleteExpense={(expenseId) => deleteExpense(pkg.id, expenseId)}
+        />
       </AppShell>
     </div>
   )

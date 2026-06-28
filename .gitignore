@@ -11,6 +11,23 @@ node_modules
 dist
 dist-ssr
 *.local
+.tools
+release
+
+# 环境变量与密钥（勿提交）
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+
+# Capacitor / Android 本地构建产物
+.capacitor/
+android/local.properties
+android/**/build/
+android/.gradle/
+android/app/release/
 
 # Editor directories and files
 .vscode/*

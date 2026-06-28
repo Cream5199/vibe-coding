@@ -13,11 +13,11 @@ const toneStyles: Record<BadgeTone, string> = {
   risk: 'bg-risk-soft text-risk',
 }
 
-/** 状态标签 */
+/** 状态标签（低饱和、小巧） */
 export function Badge({ children, tone = 'neutral' }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${toneStyles[tone]}`}
+      className={`inline-flex items-center rounded-full px-2 py-px text-[11px] font-medium leading-5 ${toneStyles[tone]}`}
     >
       {children}
     </span>

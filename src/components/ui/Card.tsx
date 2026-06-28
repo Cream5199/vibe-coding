@@ -6,7 +6,7 @@ interface CardProps {
   onClick?: () => void
 }
 
-/** 卡片容器（工作台四区统一圆角 / 边框 / 阴影） */
+/** 卡片容器 */
 export function Card({ children, className = '', onClick }: CardProps) {
   return (
     <div
@@ -20,14 +20,14 @@ export function Card({ children, className = '', onClick }: CardProps) {
             }
           : undefined
       }
-      className={`panel-card ${onClick ? 'cursor-pointer transition-shadow hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]' : ''} ${className}`}
+      className={`panel-card ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}
     </div>
   )
 }
 
-/** 面板标题区（统一间距） */
+/** 面板标题区 */
 export function PanelHeader({
   title,
   subtitle,
@@ -40,10 +40,8 @@ export function PanelHeader({
   return (
     <div className="panel-header">
       <div className="min-w-0 flex-1">
-        <h3 className="text-[15px] font-semibold text-text-primary">{title}</h3>
-        {subtitle && (
-          <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">{subtitle}</p>
-        )}
+        <h3 className="panel-title">{title}</h3>
+        {subtitle && <p className="panel-subtitle">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -72,7 +70,7 @@ export function PanelListItem({
             }
           : undefined
       }
-      className={`panel-list-item ${onClick ? 'cursor-pointer hover:border-[#d1d1d6]' : ''} ${className}`}
+      className={`panel-list-item ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}
     </div>

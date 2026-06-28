@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ExpensePack Agent</string>
+    <string name="title_activity_main">ExpensePack Agent</string>
+    <string name="package_name">com.expensepack.agent</string>
+    <string name="custom_url_scheme">com.expensepack.agent</string>
+</resources>

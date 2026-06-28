@@ -1,9 +1,10 @@
-import type { PackageStatus } from '../../types'
+import type { PackageStatusLabel } from '../../types'
+import type { ItemStatusLabel } from '../../types'
 
 export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'risk'
 
 /** 资料包状态对应色调 */
-export function getPackageStatusTone(status: PackageStatus): BadgeTone {
+export function getPackageStatusTone(status: PackageStatusLabel): BadgeTone {
   switch (status) {
     case '待整理':
       return 'neutral'
@@ -13,6 +14,18 @@ export function getPackageStatusTone(status: PackageStatus): BadgeTone {
       return 'success'
     default:
       return 'neutral'
+  }
+}
+
+/** 费用条目 / 分类状态对应色调 */
+export function getItemStatusTone(status: ItemStatusLabel): BadgeTone {
+  switch (status) {
+    case '正常':
+      return 'success'
+    case '需确认':
+      return 'warning'
+    case '异常':
+      return 'risk'
   }
 }
 
