@@ -47,7 +47,22 @@ A foldable-screen expense package workflow demo built with React, TypeScript, Ta
 
 ---
 
-## 本地运行
+## 下载安装（Android 用户）
+
+**普通用户请下载 APK，不要 Download ZIP。**
+
+| 用户类型 | 推荐方式 |
+|----------|----------|
+| 安卓用户想直接试用 | [GitHub Releases](https://github.com/Cream5199/vibe-coding/releases) 下载 `ExpensePackAgent-v1.1.0.apk` |
+| 开发者 / 看源码 | Clone 仓库或 Code → Download ZIP，本地 `npm run dev` |
+
+安装说明详见：[docs/APK-INSTALL.md](./docs/APK-INSTALL.md)
+
+> Demo 侧载包，未上架应用商店。安装时若提示「未知来源」，需在系统设置中允许安装。
+
+---
+
+## 本地运行（开发者）
 
 ```bash
 npm install
@@ -98,7 +113,8 @@ npm run apk
 
 - AI 文本识别
 - OCR
-- Android APK Release
+- ~~Android APK Release~~（v1.1.0 已通过 GitHub Releases 提供侧载 APK）
+- 在线网页 Demo（GitHub Pages / Vercel）
 - 更好的 PDF / 打印页
 - 更完善的本地数据管理
 
@@ -118,5 +134,7 @@ npm run apk
 
 ## 文档
 
+- [Android APK 安装说明](./docs/APK-INSTALL.md)
+- [GitHub Releases 发布步骤](./docs/GITHUB-RELEASE.md)
 - [作品集说明与 PRD 摘要](./docs/portfolio-overview.md)
 - [字段限制补丁 PRD](./docs/PRD-v3.2-field-limits.md)

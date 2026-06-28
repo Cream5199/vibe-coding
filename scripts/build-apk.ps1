@@ -31,7 +31,7 @@ if ($Variant -eq 'release' -and -not (Test-Path $keystoreFile)) {
 }
 
 if ($Variant -eq 'release' -and -not (Test-Path $keystoreProps)) {
-  $content = "storeFile=app/release.keystore`nstorePassword=expensepack123`nkeyAlias=expensepack`nkeyPassword=expensepack123`n"
+  $content = "storeFile=release.keystore`nstorePassword=expensepack123`nkeyAlias=expensepack`nkeyPassword=expensepack123`n"
   [System.IO.File]::WriteAllText($keystoreProps, $content)
 }
 
